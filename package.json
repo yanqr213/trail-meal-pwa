@@ -1,0 +1,18 @@
+{
+  "name": "trail-meal-pwa",
+  "version": "1.0.0",
+  "description": "Zero-build offline PWA for planning hiking and camping meals.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "pwa",
+    "offline",
+    "hiking",
+    "camping",
+    "meal-planner"
+  ],
+  "author": "",
+  "license": "MIT"
+}

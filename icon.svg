@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Trail meal bowl icon">
+  <rect width="128" height="128" rx="24" fill="#2f6f5e"/>
+  <path d="M28 70c4 24 18 36 36 36s32-12 36-36H28Z" fill="#f6f4ee"/>
+  <path d="M34 64h60" stroke="#f6f4ee" stroke-width="8" stroke-linecap="round"/>
+  <path d="M43 50c6-14 16-22 30-24-5 12-13 20-30 24Z" fill="#e2b84b"/>
+  <path d="M77 51c-5-11-3-20 6-29 6 12 5 22-6 29Z" fill="#df7f4f"/>
+  <path d="M53 74h22M48 86h32" stroke="#2f6f5e" stroke-width="7" stroke-linecap="round"/>
+</svg>

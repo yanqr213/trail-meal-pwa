@@ -1,0 +1,18 @@
+{
+  "name": "Trail Meal Planner",
+  "short_name": "Trail Meals",
+  "description": "Offline meal planning for hiking and camping trips.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#2f6f5e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

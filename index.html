@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#2f6f5e">
+    <meta
+      name="description"
+      content="Offline PWA for planning hiking and camping meals by calories, weight, budget, and dietary restrictions."
+    >
+    <title>Trail Meal Planner</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Offline trail food tool</p>
+        <h1>Trail Meal Planner</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="offlineStatus">Checking cache</span>
+        <button class="icon-button" id="saveButton" type="button" title="Save locally" aria-label="Save locally">💾</button>
+        <button class="icon-button" id="printButton" type="button" title="Print plan" aria-label="Print plan">⎙</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Trip controls">
+        <div class="panel-section">
+          <h2>Trip</h2>
+          <div class="field-grid">
+            <label>
+              <span>Days</span>
+              <input id="daysInput" type="number" min="1" max="30" step="1">
+            </label>
+            <label>
+              <span>People</span>
+              <input id="peopleInput" type="number" min="1" max="20" step="1">
+            </label>
+            <label>
+              <span>Calories/person/day</span>
+              <input id="caloriesInput" type="number" min="800" max="7000" step="50">
+            </label>
+            <label>
+              <span>Max g/person/day</span>
+              <input id="weightInput" type="number" min="200" max="3000" step="25">
+            </label>
+            <label>
+              <span>Budget</span>
+              <input id="budgetInput" type="number" min="0" step="1">
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>Meals</h2>
+          <div class="check-grid" id="mealChecks"></div>
+        </div>
+
+        <div class="panel-section">
+          <h2>Diet</h2>
+          <div class="check-grid" id="restrictionChecks"></div>
+          <label class="switch-row">
+            <input id="varietyInput" type="checkbox">
+            <span>Prefer variety</span>
+          </label>
+        </div>
+
+        <div class="panel-section actions">
+          <button id="replanButton" type="button">Replan</button>
+          <button id="exportButton" type="button">Export JSON</button>
+          <button id="csvButton" type="button">Export CSV</button>
+          <label class="file-button">
+            Import JSON
+            <input id="importInput" type="file" accept="application/json,.json">
+          </label>
+        </div>
+      </section>
+
+      <section class="results-panel" aria-live="polite">
+        <div class="summary-grid">
+          <article>
+            <span>Total calories</span>
+            <strong id="totalCalories">0</strong>
+          </article>
+          <article>
+            <span>Total weight</span>
+            <strong id="totalWeight">0 g</strong>
+          </article>
+          <article>
+            <span>Total cost</span>
+            <strong id="totalCost">$0</strong>
+          </article>
+          <article>
+            <span>Per person/day</span>
+            <strong id="perPersonDay">0 kcal</strong>
+          </article>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Planner views">
+          <button class="tab active" data-view="plan" role="tab" type="button">Plan</button>
+          <button class="tab" data-view="shopping" role="tab" type="button">Shopping</button>
+          <button class="tab" data-view="pantry" role="tab" type="button">Ingredients</button>
+          <button class="tab" data-view="print" role="tab" type="button">Print</button>
+        </div>
+
+        <div id="warnings" class="warnings" hidden></div>
+
+        <section id="planView" class="view active-view"></section>
+        <section id="shoppingView" class="view"></section>
+        <section id="pantryView" class="view"></section>
+        <section id="printView" class="view print-view"></section>
+      </section>
+    </main>
+
+    <template id="foodRowTemplate">
+      <tr>
+        <td><input data-field="name" aria-label="Ingredient name"></td>
+        <td><input data-field="category" aria-label="Category"></td>
+        <td><input data-field="mealTypes" aria-label="Meal types"></td>
+        <td><input data-field="calories" type="number" min="1" aria-label="Calories per unit"></td>
+        <td><input data-field="weight" type="number" min="1" aria-label="Weight unit grams"></td>
+        <td><input data-field="cost" type="number" min="0" step="0.01" aria-label="Cost per unit"></td>
+        <td><input data-field="protein" type="number" min="0" step="0.1" aria-label="Protein"></td>
+        <td><input data-field="tags" aria-label="Diet tags"></td>
+        <td><button type="button" class="small danger" data-action="delete">Delete</button></td>
+      </tr>
+    </template>
+
+    <script src="planner.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
